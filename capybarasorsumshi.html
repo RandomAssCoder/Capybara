@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capybara Guide: Meet the World's Largest Rodent</title>
+<meta name="description" content="A short, friendly introduction to capybaras: where they live, how they swim, and why they get along with everyone.">
+<style>
+  :root{
+    --river:#1F5C63; --river-deep:#143F45; --reed:#8BA05A; --fur:#9A6B43;
+    --sand:#F1E6D0; --ink:#23302B;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:var(--sand);line-height:1.6}
+  h1,h2{line-height:1.05;margin:0}
+  section{padding:80px 24px}
+  .wrap{max-width:720px;margin:0 auto}
+
+  /* Navigation */
+  .skip{position:absolute;left:-999px;top:8px;background:#fff;color:var(--ink);padding:8px 12px;border-radius:6px;z-index:20}
+  .skip:focus{left:8px}
+  nav{position:fixed;top:0;left:0;right:0;z-index:10;background:var(--river-deep);padding:12px 20px;
+      display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center;font-family:system-ui,sans-serif}
+  nav b{color:var(--sand);margin-right:auto}
+  nav a{color:var(--sand);text-decoration:none;font-size:.95rem;padding:4px 2px;border-bottom:2px solid transparent;transition:border-color .2s}
+  nav a:hover,nav a:focus-visible{border-color:var(--reed);outline:none}
+  section,header{scroll-margin-top:64px}
+  footer{background:var(--ink);color:var(--sand);text-align:center;padding:28px 24px;font-family:system-ui,sans-serif;font-size:.9rem}
+  footer a{color:var(--reed)}
+
+  /* Hero */
+  .hero{background:var(--river);color:var(--sand);min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden}
+  .hero h1{font-size:clamp(3rem,12vw,6.5rem);font-weight:700;letter-spacing:-.03em}
+  .hero p{font-size:1.25rem;max-width:30ch;margin:16px 0 0}
+  .hero .in{opacity:0;transform:translateY(24px);animation:rise .9s ease forwards}
+  .hero .in:nth-child(2){animation-delay:.25s}
+  .hero svg{position:absolute;right:-30px;bottom:70px;width:min(420px,70vw);animation:bob 4s ease-in-out infinite}
+  .water{position:absolute;left:0;right:0;bottom:0;height:90px;background:var(--river-deep)}
+  .water::before{content:"";position:absolute;left:0;right:0;top:-18px;height:36px;
+    background:radial-gradient(circle at 20px 36px,var(--river-deep) 18px,transparent 19px) 0 0/40px 36px repeat-x;
+    animation:drift 6s linear infinite}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @keyframes bob{50%{transform:translateY(10px)}}
+  @keyframes drift{to{background-position:40px 0}}
+
+  /* Reveal on scroll */
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.show{opacity:1;transform:none}
+  .reveal:nth-child(2){transition-delay:.12s}
+  .reveal:nth-child(3){transition-delay:.24s}
+
+  h2{font-size:clamp(2rem,6vw,3rem);margin-bottom:20px}
+  .facts{display:grid;gap:16px;margin-top:32px}
+  .fact{background:#fff;border-left:6px solid var(--fur);padding:18px 20px;border-radius:6px;
+        transition:transform .25s ease,border-color .25s ease}
+  .fact:hover{transform:translateX(8px);border-color:var(--reed)}
+  .fact strong{display:block;font-size:1.15rem}
+
+  .social{background:var(--reed);color:var(--ink)}
+  .social p{font-size:1.15rem}
+  .dark{background:var(--river-deep);color:var(--sand);text-align:center}
+  .dark p{max-width:34ch;margin:0 auto}
+
+  .more{background:var(--sand)}
+  .links{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+  .links a{display:block;background:#fff;border-left:6px solid var(--river);border-radius:6px;padding:16px 20px;
+           color:var(--ink);text-decoration:none;transition:transform .25s ease,border-color .25s ease}
+  .links a:hover,.links a:focus-visible{transform:translateX(8px);border-color:var(--reed);outline:none}
+  .links strong{display:block;font-size:1.1rem;color:var(--river)}
+  .links span{font-size:.95rem}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .hero .in,.reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+<nav aria-label="Main">
+  <b>Capybara Guide</b>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#social">Social life</a>
+  <a href="#chill">Chill</a>
+  <a href="#learn-more">Learn more</a>
+</nav>
+
+<header class="hero" id="home">
+  <div class="wrap">
+    <h1 class="in">Capybaras</h1>
+    <p class="in">The calmest animal on Earth, and the biggest rodent.</p>
+  </div>
+  <svg viewBox="0 0 300 160" role="img" aria-label="Illustration of a capybara">
+    <ellipse cx="130" cy="95" rx="105" ry="52" fill="#9A6B43"/>
+    <rect x="195" y="48" width="85" height="62" rx="28" fill="#A97A50"/>
+    <ellipse cx="274" cy="82" rx="14" ry="20" fill="#7E5535"/>
+    <circle cx="267" cy="72" r="4" fill="#23302B"/>
+    <circle cx="256" cy="52" r="5" fill="#23302B"/>
+    <ellipse cx="226" cy="46" rx="9" ry="7" fill="#7E5535"/>
+    <rect x="60" y="130" width="22" height="22" rx="8" fill="#7E5535"/>
+    <rect x="160" y="130" width="22" height="22" rx="8" fill="#7E5535"/>
+  </svg>
+  <div class="water"></div>
+</header>
+
+<main>
+<section id="about">
+  <div class="wrap">
+    <h2 class="reveal">Who are they?</h2>
+    <p class="reveal">Capybaras are semi-aquatic mammals from South America. They live near rivers, ponds, and marshes, and they spend a lot of the day grazing on grass and plants or resting in the water.</p>
+    <div class="facts">
+      <div class="fact reveal"><strong>Biggest rodent</strong>Adults can weigh up to about 65 kg (140 lb).</div>
+      <div class="fact reveal"><strong>Built for water</strong>Their eyes, ears, and nostrils sit high on the head so they can stay mostly submerged.</div>
+      <div class="fact reveal"><strong>Webbed feet</strong>Great swimmers, and they can even sleep in the water.</div>
+    </div>
+  </div>
+</section>
+
+<section class="social" id="social">
+  <div class="wrap">
+    <h2 class="reveal">Everyone's invited</h2>
+    <p class="reveal">Capybaras live in groups, often 10 to 20 animals, and they get along with a surprising range of other species. Birds are known to perch on them like a comfy rock.</p>
+  </div>
+</section>
+
+<section class="dark" id="chill">
+  <div class="wrap">
+    <h2 class="reveal">Just chill</h2>
+    <p class="reveal">At some zoos in Japan, capybaras soak in hot springs in winter. Nobody has ever looked more relaxed.</p>
+  </div>
+</section>
+<section class="more" id="learn-more">
+  <div class="wrap">
+    <h2 class="reveal">Learn more</h2>
+    <p class="reveal">Want to go deeper? These sources cover capybara biology, habitat, and behavior.</p>
+    <ul class="links">
+      <li class="reveal"><a href="https://en.wikipedia.org/wiki/Capybara" target="_blank" rel="noopener noreferrer"><strong>Wikipedia: Capybara</strong><span>Full overview of taxonomy, range, diet, and behavior.</span></a></li>
+      <li class="reveal"><a href="https://www.nationalgeographic.com/animals/mammals/facts/capybara" target="_blank" rel="noopener noreferrer"><strong>National Geographic: Capybara</strong><span>Quick facts and photos.</span></a></li>
+      <li class="reveal"><a href="https://animals.sandiegozoo.org/animals/capybara" target="_blank" rel="noopener noreferrer"><strong>San Diego Zoo: Capybara</strong><span>Care, diet, and conservation notes from a zoo.</span></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Made for learning about capybaras. <a href="#home">Back to top</a></p>
+</footer>
+
+<script>
+  var items=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target);}});
+    },{threshold:.2});
+    items.forEach(function(el){io.observe(el);});
+  }else{
+    items.forEach(function(el){el.classList.add('show');});
+  }
+</script>
+</body>
+</html>
